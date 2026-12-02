@@ -111,6 +111,14 @@
     calc();
   };
 
+  /* ---------- 首頁週報卡：自動顯示最新一期 ---------- */
+  (function () {
+    var n = $('h-wk-issue'); if (!n || !window.fetch) return;
+    fetch('weekly/index.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (list) {
+      if (list && list[0]) n.textContent = list[0].week + '　' + list[0].date;
+    }).catch(function () {});
+  })();
+
   /* ---------- 開場 ---------- */
   var SCENES = [{ v: 'video/port.mp4' }, { v: 'video/sea.mp4' }, { v: 'video/air.mp4' }, { v: 'video/warehouse.mp4' }, { img: 'assets/draco-truck.jpg' }];
   var MS = 2200, cur = -1, timers = [], closed = false, nodes = [];
